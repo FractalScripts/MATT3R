@@ -26,7 +26,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/distance_joint_2d/plugin.cfg", "res://addons/godot_super-wakatime/plugin.cfg")
+enabled=PackedStringArray("res://addons/afterimage_node2D/plugin.cfg", "res://addons/distance_joint_2d/plugin.cfg", "res://addons/godot_super-wakatime/plugin.cfg", "res://addons/radial_progress/plugin.cfg")
 
 [input]
 

@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 # Constants and Other stuff
 @export var Dasher: Node2D
+@export var DashBar: TextureProgressBar
 
 const SPEEDCAP = 100000
 
@@ -11,7 +12,7 @@ const SPEEDCAP = 100000
 
 @export var sensitivity := 50
 
-@export var dashCooldown := 0.8 # (Seconds)
+@export var dashCooldown := 1.5 # (Seconds)
 @export var dashSpeed := 15000
 @export var dashPullMax := 8000
 @export var dashPullVisualMax := 100
@@ -104,3 +105,6 @@ func _physics_process(delta: float) -> void:
 		dashCooldownCounter = 0
 	else:
 		dashCooldownCounter -= delta
+
+	var dashCooldownTween := create_tween()
+	dashCooldownTween.tween_property(DashBar, "value", ((dashCooldownCounter/dashCooldown)*100), delta)

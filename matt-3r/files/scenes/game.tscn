@@ -5,6 +5,7 @@
 [ext_resource type="Shader" uid="uid://cqxjmo4ggi5uj" path="res://files/shaders/wobble_delayable.gdshader" id="3_4lnym"]
 [ext_resource type="Texture2D" uid="uid://b0e4yedfgvk65" path="res://assets/player/shadow.svg" id="4_4lnym"]
 [ext_resource type="Texture2D" uid="uid://7txr16ruluqn" path="res://assets/player/body.svg" id="4_egrjb"]
+[ext_resource type="Texture2D" uid="uid://cgt6w5qxep6n5" path="res://assets/player/cooldownRing.svg" id="6_4lnym"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ttkqq"]
 shader = ExtResource("1_egrjb")
@@ -28,45 +29,106 @@ radius = 60.0
 shader = ExtResource("3_4lnym")
 shader_parameter/amplitude = 0.6950000330125
 shader_parameter/speed = 0.20400000969
-shader_parameter/delay = 8.814000418665
+shader_parameter/delay = 8.3050003944875
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ppgtw"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4lnym"]
+shader = ExtResource("3_4lnym")
+shader_parameter/amplitude = 0.6950000330125
+shader_parameter/speed = 0.20400000969
+shader_parameter/delay = 20.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_33p33"]
+shader = ExtResource("3_4lnym")
+shader_parameter/amplitude = 0.6950000330125
+shader_parameter/speed = 0.20400000969
+shader_parameter/delay = 15.22800072333
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_4lnym"]
+light_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_egrjb"]
+offsets = PackedFloat32Array(0.5875706, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_4lnym"]
+gradient = SubResource("Gradient_egrjb")
+
+[sub_resource type="Curve" id="Curve_egrjb"]
+_data = [Vector2(0, 0.37078655), 0.0, 21.098318, 0, 0, Vector2(0.2955665, 0.9662922), -1.2544942, -1.2544942, 0, 0, Vector2(0.74876845, 0.75280905), 0.0, 0.0, 0, 0, Vector2(1, 0), -3.4213467, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_egrjb"]
+curve = SubResource("Curve_egrjb")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_wjf0g"]
+lifetime_randomness = 0.59
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 85.0
+spread = 28.929
+orbit_velocity_min = -0.1289999
+orbit_velocity_max = 0.1290001
+radial_velocity_min = -129.03001
+radial_velocity_max = 129.02997
+gravity = Vector3(0, 0, 0)
+scale_min = 0.01
+scale_max = 0.04
+scale_curve = SubResource("CurveTexture_egrjb")
+color_ramp = SubResource("GradientTexture1D_4lnym")
+hue_variation_min = -2.2351742e-08
+hue_variation_max = -2.2351742e-08
+turbulence_enabled = true
+turbulence_noise_strength = 2.7
+turbulence_noise_speed_random = 0.64
+collision_mode = 1
+collision_friction = 0.15
+collision_bounce = 0.39
+collision_use_scale = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oq81d"]
 shader = ExtResource("3_4lnym")
 shader_parameter/amplitude = 0.6950000330125
 shader_parameter/speed = 0.20400000969
 shader_parameter/delay = 0.0
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_64gta"]
+shader = ExtResource("3_4lnym")
+shader_parameter/amplitude = 0.6950000330125
+shader_parameter/speed = 0.20400000969
+shader_parameter/delay = 0.3390000161025
+
 [node name="root" type="Node2D" unique_id=1032390433]
 metadata/_edit_vertical_guides_ = [-60.0, 60.0]
 metadata/_edit_horizontal_guides_ = [-60.0, 60.0]
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2068730108]
+[node name="ScreenBacking" type="CanvasLayer" parent="." unique_id=2068730108]
 layer = -1
 
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=549358707]
+[node name="Backing" type="ColorRect" parent="ScreenBacking" unique_id=549358707]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.5411765, 0.5411765, 0.5411765, 1)
+color = Color(0.26657522, 0.2665752, 0.2665752, 1)
 metadata/_edit_use_anchors_ = true
 
-[node name="CanvasModulate" type="CanvasModulate" parent="CanvasLayer" unique_id=618060846]
+[node name="Darkness" type="CanvasModulate" parent="ScreenBacking" unique_id=618060846]
 color = Color(0, 0, 0, 1)
 
-[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1156461892]
+[node name="Darkness" type="CanvasModulate" parent="." unique_id=1156461892]
 color = Color(0, 0, 0, 1)
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=279162468 node_paths=PackedStringArray("Dasher")]
+[node name="Player" type="CharacterBody2D" parent="." unique_id=279162468 node_paths=PackedStringArray("Dasher", "DashBar")]
 light_mask = 512
 material = SubResource("ShaderMaterial_ttkqq")
 motion_mode = 1
 script = ExtResource("1_ttkqq")
-Dasher = NodePath("CanvasGroup/Dasher")
+Dasher = NodePath("Dasher")
+DashBar = NodePath("Node2D/TextureProgressBar")
 
 [node name="Light" type="PointLight2D" parent="Player" unique_id=1865425275]
-scale = Vector2(7.46875, 7.4687524)
+scale = Vector2(9.921875, 9.921878)
 blend_mode = 2
 range_layer_min = -1
 shadow_enabled = true
@@ -76,6 +138,7 @@ height = 1.0
 
 [node name="Camera" type="Camera2D" parent="Player" unique_id=342171817]
 zoom = Vector2(0.585, 0.585)
+limit_enabled = false
 position_smoothing_enabled = true
 drag_horizontal_enabled = true
 drag_vertical_enabled = true
@@ -87,31 +150,63 @@ drag_bottom_margin = 0.0
 [node name="Collision" type="CollisionShape2D" parent="Player" unique_id=1883998554]
 shape = SubResource("CircleShape2D_wjf0g")
 
-[node name="CanvasGroup" type="CanvasGroup" parent="Player" unique_id=1735948155]
-
-[node name="Dasher" type="Node2D" parent="Player/CanvasGroup" unique_id=496313295]
-visible = false
-
-[node name="Shadow" type="Sprite2D" parent="Player/CanvasGroup/Dasher" unique_id=930302809]
-material = SubResource("ShaderMaterial_egrjb")
-position = Vector2(-6, 5.999999)
-scale = Vector2(0.062, 0.062)
-texture = ExtResource("4_4lnym")
-
-[node name="Body" type="Sprite2D" parent="Player/CanvasGroup/Dasher" unique_id=1414589932]
-z_index = 1
-material = SubResource("ShaderMaterial_ppgtw")
-scale = Vector2(0.061999995, 0.061999977)
-texture = ExtResource("4_egrjb")
-
-[node name="Shadow" type="Sprite2D" parent="Player/CanvasGroup" unique_id=817148660]
+[node name="Shadow" type="Sprite2D" parent="Player" unique_id=817148660]
 material = SubResource("ShaderMaterial_egrjb")
 position = Vector2(-6, 5.999999)
 scale = Vector2(0.11999999, 0.119999915)
 texture = ExtResource("4_4lnym")
 
-[node name="Body" type="Sprite2D" parent="Player/CanvasGroup" unique_id=936017645]
+[node name="Dasher" type="Node2D" parent="Player" unique_id=496313295]
+
+[node name="Shadow" type="Sprite2D" parent="Player/Dasher" unique_id=930302809]
+material = SubResource("ShaderMaterial_4lnym")
+position = Vector2(-6, 5.999999)
+scale = Vector2(0.062, 0.062)
+texture = ExtResource("4_4lnym")
+
+[node name="Body" type="Sprite2D" parent="Player/Dasher" unique_id=1414589932]
 z_index = 1
-material = SubResource("ShaderMaterial_ppgtw")
+material = SubResource("ShaderMaterial_33p33")
+scale = Vector2(0.061999995, 0.061999977)
+texture = ExtResource("4_egrjb")
+
+[node name="Particles" type="GPUParticles2D" parent="Player" unique_id=662229154]
+material = SubResource("CanvasItemMaterial_4lnym")
+position = Vector2(0, 4.7683716e-07)
+scale = Vector2(1, 0.99999994)
+amount = 30
+texture = ExtResource("4_egrjb")
+lifetime = 3.0
+speed_scale = 2.0
+explosiveness = 0.07
+randomness = 0.62
+process_material = SubResource("ParticleProcessMaterial_wjf0g")
+
+[node name="Body" type="Sprite2D" parent="Player" unique_id=936017645]
+z_index = 1
+material = SubResource("ShaderMaterial_oq81d")
 scale = Vector2(0.12, 0.11999996)
 texture = ExtResource("4_egrjb")
+
+[node name="Node2D" type="Node2D" parent="Player" unique_id=1406867628]
+scale = Vector2(0.1, 0.1)
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="Player/Node2D" unique_id=128773401]
+z_index = 2
+material = SubResource("ShaderMaterial_64gta")
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -500.0
+offset_right = 500.0
+offset_bottom = 500.0
+grow_horizontal = 2
+grow_vertical = 2
+step = 0.1
+value = 12.6
+fill_mode = 8
+radial_initial_angle = 180.0
+texture_progress = ExtResource("6_4lnym")
