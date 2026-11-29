@@ -15,6 +15,7 @@ const SPEEDCAP = 100000
 @export var dashSpeed := 15000
 @export var dashPullMax := 8000
 @export var dashPullVisualMax := 100
+@export var dashPullVisualMin := 50
 
 # System Vars
 var mouseMove := true
@@ -58,7 +59,7 @@ func _input(event) -> void: # Inputs
 		elif inDash:
 			dashVector += inputMotion.relative * sensitivity
 			dashVector = dashVector.limit_length(dashPullMax)
-			Dasher.position = (dashVector/dashPullMax) * dashPullVisualMax # Visual puller
+			Dasher.position = dashPullVisualMin*dashVector.normalized() + (dashVector/dashPullMax) * (dashPullVisualMax-dashPullVisualMin) # Visual puller
 	
 	if event.is_action_pressed("Back"):
 		escScreen()

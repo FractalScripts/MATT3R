@@ -13,12 +13,12 @@ config_version=5
 config/name="MATT3R"
 run/main_scene="uid://c66ru5k1b4wlb"
 config/features=PackedStringArray("4.7", "Mobile")
-config/icon="res://icon.svg"
+config/icon="res://assets/icon.svg"
 
 [display]
 
-window/size/viewport_width=800
-window/size/viewport_height=800
+window/size/viewport_width=500
+window/size/viewport_height=500
 window/size/window_width_override=1152
 window/size/window_height_override=648
 window/stretch/mode="canvas_items"

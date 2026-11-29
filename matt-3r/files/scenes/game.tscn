@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://c66ru5k1b4wlb"]
+
+[ext_resource type="Shader" uid="uid://b1c6o0sns6xqk" path="res://files/shaders/hue_shift.gdshader" id="1_egrjb"]
+[ext_resource type="Script" uid="uid://s7xuhknhob1u" path="res://files/scripts/player.gd" id="1_ttkqq"]
+[ext_resource type="Shader" uid="uid://cqxjmo4ggi5uj" path="res://files/shaders/wobble_delayable.gdshader" id="3_4lnym"]
+[ext_resource type="Texture2D" uid="uid://b0e4yedfgvk65" path="res://assets/player/shadow.svg" id="4_4lnym"]
+[ext_resource type="Texture2D" uid="uid://7txr16ruluqn" path="res://assets/player/body.svg" id="4_egrjb"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ttkqq"]
+shader = ExtResource("1_egrjb")
+shader_parameter/shift_amount = 0.0
+
+[sub_resource type="Gradient" id="Gradient_e2o6t"]
+offsets = PackedFloat32Array(0, 0.43438914, 0.71040726)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_n8b80"]
+gradient = SubResource("Gradient_e2o6t")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wjf0g"]
+radius = 60.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_egrjb"]
+shader = ExtResource("3_4lnym")
+shader_parameter/amplitude = 0.6950000330125
+shader_parameter/speed = 0.20400000969
+shader_parameter/delay = 8.814000418665
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ppgtw"]
+shader = ExtResource("3_4lnym")
+shader_parameter/amplitude = 0.6950000330125
+shader_parameter/speed = 0.20400000969
+shader_parameter/delay = 0.0
+
+[node name="root" type="Node2D" unique_id=1032390433]
+metadata/_edit_vertical_guides_ = [-60.0, 60.0]
+metadata/_edit_horizontal_guides_ = [-60.0, 60.0]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2068730108]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=549358707]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.5411765, 0.5411765, 0.5411765, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="CanvasModulate" type="CanvasModulate" parent="CanvasLayer" unique_id=618060846]
+color = Color(0, 0, 0, 1)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1156461892]
+color = Color(0, 0, 0, 1)
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=279162468 node_paths=PackedStringArray("Dasher")]
+light_mask = 512
+material = SubResource("ShaderMaterial_ttkqq")
+motion_mode = 1
+script = ExtResource("1_ttkqq")
+Dasher = NodePath("CanvasGroup/Dasher")
+
+[node name="Light" type="PointLight2D" parent="Player" unique_id=1865425275]
+scale = Vector2(7.46875, 7.4687524)
+blend_mode = 2
+range_layer_min = -1
+shadow_enabled = true
+shadow_filter_smooth = 2.0
+texture = SubResource("GradientTexture2D_n8b80")
+height = 1.0
+
+[node name="Camera" type="Camera2D" parent="Player" unique_id=342171817]
+zoom = Vector2(0.585, 0.585)
+position_smoothing_enabled = true
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_left_margin = 0.0
+drag_top_margin = 0.0
+drag_right_margin = 0.0
+drag_bottom_margin = 0.0
+
+[node name="Collision" type="CollisionShape2D" parent="Player" unique_id=1883998554]
+shape = SubResource("CircleShape2D_wjf0g")
+
+[node name="CanvasGroup" type="CanvasGroup" parent="Player" unique_id=1735948155]
+
+[node name="Dasher" type="Node2D" parent="Player/CanvasGroup" unique_id=496313295]
+visible = false
+
+[node name="Shadow" type="Sprite2D" parent="Player/CanvasGroup/Dasher" unique_id=930302809]
+material = SubResource("ShaderMaterial_egrjb")
+position = Vector2(-6, 5.999999)
+scale = Vector2(0.062, 0.062)
+texture = ExtResource("4_4lnym")
+
+[node name="Body" type="Sprite2D" parent="Player/CanvasGroup/Dasher" unique_id=1414589932]
+z_index = 1
+material = SubResource("ShaderMaterial_ppgtw")
+scale = Vector2(0.061999995, 0.061999977)
+texture = ExtResource("4_egrjb")
+
+[node name="Shadow" type="Sprite2D" parent="Player/CanvasGroup" unique_id=817148660]
+material = SubResource("ShaderMaterial_egrjb")
+position = Vector2(-6, 5.999999)
+scale = Vector2(0.11999999, 0.119999915)
+texture = ExtResource("4_4lnym")
+
+[node name="Body" type="Sprite2D" parent="Player/CanvasGroup" unique_id=936017645]
+z_index = 1
+material = SubResource("ShaderMaterial_ppgtw")
+scale = Vector2(0.12, 0.11999996)
+texture = ExtResource("4_egrjb")
