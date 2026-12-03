@@ -1,0 +1,166 @@
+[gd_scene format=3 uid="uid://w4ml5txuxxbs"]
+
+[ext_resource type="Script" uid="uid://bfkeiyh62u46l" path="res://files/scenes/bars.gd" id="1_6thtv"]
+[ext_resource type="Script" uid="uid://cnb655ygf7pt8" path="res://files/scenes/damage.gd" id="1_mmytb"]
+[ext_resource type="Script" uid="uid://6hn6kwlj8a78" path="res://files/scripts/health_bar.gd" id="2_7kk3e"]
+[ext_resource type="Shader" uid="uid://cqxjmo4ggi5uj" path="res://files/shaders/wobble_delayable.gdshader" id="3_3e1ia"]
+[ext_resource type="Texture2D" uid="uid://c6d0yl1gn7wda" path="res://assets/player/bars.svg" id="4_6thtv"]
+[ext_resource type="Script" uid="uid://fep8gyui4137" path="res://files/scenes/matter_bar.gd" id="5_7kk3e"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wet5j"]
+shader = ExtResource("3_3e1ia")
+shader_parameter/amplitude = 0.30000001425
+shader_parameter/speed = 0.10000000475
+shader_parameter/delay = 0.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3e1ia"]
+atlas = ExtResource("4_6thtv")
+region = Rect2(100, 0, 50, 1000)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7kk3e"]
+atlas = ExtResource("4_6thtv")
+region = Rect2(150, 0, 50, 1000)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6thtv"]
+atlas = ExtResource("4_6thtv")
+region = Rect2(0, 0, 50, 1000)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7jtai"]
+shader = ExtResource("3_3e1ia")
+shader_parameter/amplitude = 0.30000001425
+shader_parameter/speed = 0.10000000475
+shader_parameter/delay = 2.000000095
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7jtai"]
+atlas = ExtResource("4_6thtv")
+region = Rect2(100, 0, 50, 1000)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wet5j"]
+atlas = ExtResource("4_6thtv")
+region = Rect2(150, 0, 50, 1000)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2wyo7"]
+atlas = ExtResource("4_6thtv")
+region = Rect2(50, 0, 50, 1000)
+
+[sub_resource type="Gradient" id="Gradient_naqtk"]
+colors = PackedColorArray(0, 0, 0, 0, 1, 0, 0, 0.38431373)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_n8b80"]
+gradient = SubResource("Gradient_naqtk")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="Screen" type="Node2D" unique_id=1977450027]
+
+[node name="InGame" type="Node" parent="." unique_id=1476567119]
+
+[node name="ScreenBacking" type="CanvasLayer" parent="InGame" unique_id=1450131537]
+layer = -1
+
+[node name="Backing" type="ColorRect" parent="InGame/ScreenBacking" unique_id=1491384301]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.26657522, 0.2665752, 0.2665752, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Darkness" type="CanvasModulate" parent="InGame/ScreenBacking" unique_id=616438658]
+color = Color(0, 0, 0, 1)
+
+[node name="Overlays" type="CanvasLayer" parent="InGame" unique_id=568680014]
+
+[node name="Bars" type="Control" parent="InGame/Overlays" unique_id=1604099605]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6thtv")
+
+[node name="HealthBar" type="Control" parent="InGame/Overlays/Bars" unique_id=2042692637]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 3.0517578e-05
+offset_bottom = -0.00021362305
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_7kk3e")
+
+[node name="ProgressBar" type="TextureProgressBar" parent="InGame/Overlays/Bars/HealthBar" unique_id=683921489]
+light_mask = 2
+z_index = 2
+material = SubResource("ShaderMaterial_wet5j")
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -250.0
+offset_right = 50.0
+offset_bottom = 750.0
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_position = Vector2(25, 0)
+offset_transform_scale = Vector2(0.94, 0.94)
+step = 0.1
+value = 100.0
+fill_mode = 3
+radial_initial_angle = 180.0
+radial_fill_degrees = 180.0
+texture_under = SubResource("AtlasTexture_3e1ia")
+texture_over = SubResource("AtlasTexture_7kk3e")
+texture_progress = SubResource("AtlasTexture_6thtv")
+
+[node name="MatterBar" type="Control" parent="InGame/Overlays/Bars" unique_id=1488052076]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5_7kk3e")
+
+[node name="ProgressBar" type="TextureProgressBar" parent="InGame/Overlays/Bars/MatterBar" unique_id=632630151]
+light_mask = 2
+z_index = 2
+material = SubResource("ShaderMaterial_7jtai")
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -25.0
+offset_top = -250.0
+offset_right = 25.0
+offset_bottom = 750.0
+grow_horizontal = 0
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+offset_transform_position = Vector2(-25, 0)
+offset_transform_scale = Vector2(0.94, 0.94)
+step = 0.1
+value = 100.0
+fill_mode = 3
+radial_fill_degrees = 180.0
+texture_under = SubResource("AtlasTexture_7jtai")
+texture_over = SubResource("AtlasTexture_wet5j")
+texture_progress = SubResource("AtlasTexture_2wyo7")
+metadata/_edit_use_anchors_ = true
+
+[node name="Damage" type="TextureRect" parent="InGame/Overlays" unique_id=1422591395]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_n8b80")
+script = ExtResource("1_mmytb")

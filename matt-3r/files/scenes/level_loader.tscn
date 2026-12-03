@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bmu227pt5al8y"]
+
+[ext_resource type="PackedScene" uid="uid://ced4psvigmgb4" path="res://files/scenes/levels/tutorial_level.tscn" id="1_4e3kr"]
+
+[node name="LevelLoader" type="Node2D" unique_id=1063800559]
+
+[node name="Darkness" type="CanvasModulate" parent="." unique_id=355481892]
+color = Color(0, 0, 0, 1)
+
+[node name="TutorialLevel" parent="." unique_id=854938672 instance=ExtResource("1_4e3kr")]

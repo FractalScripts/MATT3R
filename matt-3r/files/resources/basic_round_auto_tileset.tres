@@ -1,0 +1,164 @@
+[gd_resource type="TileSet" format=3 uid="uid://dqq8h2a53tt65"]
+
+[ext_resource type="Texture2D" uid="uid://373f3s70nx1d" path="res://assets/tiles/basic_round.svg" id="1_d67at"]
+[ext_resource type="Texture2D" uid="uid://bdyhlq4n36ihv" path="res://assets/tiles/basic_round_deco.png" id="2_3t3rc"]
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_xhlak"]
+polygon = PackedVector2Array(-145.6875, -83.25, -83.25, -145.6875, 0, -166.5, 83.25, -145.6875, 145.6875, -83.25, 166.5, 0, 145.6875, 83.25, 83.25, 145.6875, 0, 166.5, -166.5, 166.5, -166.5, 0)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_m3e7g"]
+polygon = PackedVector2Array(-145.6875, -83.25, -83.25, -145.6875, 0, -166.5, 166.5, -166.5, 166.5, 0, 145.6875, 83.25, 83.25, 145.6875, 0, 166.5, -166.5, 166.5, -166.5, 0)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_f6o6a"]
+polygon = PackedVector2Array(-145.6875, -83.25, -83.25, -145.6875, 0, -166.5, 83.25, -145.6875, 145.6875, -83.25, 166.5, 0, 166.5, 166.5, -166.5, 166.5, -166.5, 0)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_fqsc3"]
+polygon = PackedVector2Array(-145.6875, -83.25, -83.25, -145.6875, 0, -166.5, 83.25, -145.6875, 145.6875, -83.25, 166.5, 0, 145.6875, 83.25, 83.25, 145.6875, 0, 166.5, -83.25, 145.6875, -145.6875, 83.25, -166.5, 0)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_y5vkx"]
+polygon = PackedVector2Array(-145.6875, -83.25, -83.25, -145.6875, 0, -166.5, 166.5, -166.5, 166.5, 166.5, -166.5, 166.5, -166.5, 0)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_cfs4t"]
+polygon = PackedVector2Array(-166.5, -166.5, 166.5, -166.5, 166.5, 166.5, -166.5, 166.5)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_cj6ew"]
+polygon = PackedVector2Array(-166.5, -166.5, 166.5, -166.5, 166.5, 166.5, -166.5, 166.5)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_xl2pq"]
+polygon = PackedVector2Array(-166.5, -166.5, 166.5, -166.5, 166.5, 166.5, -166.5, 166.5)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_d32vn"]
+texture = ExtResource("1_d67at")
+texture_region_size = Vector2i(333, 333)
+0:0/next_alternative_id = 4
+0:0/0 = 0
+0:0/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_xhlak")
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-124.875, -124.875, 0, -166.5, 124.875, -124.875, 166.5, 0, 124.875, 124.875, 0, 166.5, -166.5, 166.5, -166.5, 0)
+0:1/next_alternative_id = 2
+0:1/0 = 0
+0:1/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_m3e7g")
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-124.875, -124.875, 0, -166.5, 166.5, -166.5, 166.5, 0, 124.875, 124.875, 0, 166.5, -166.5, 166.5, -166.5, 0)
+1:1/0 = 0
+1:1/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_fqsc3")
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-124.875, -124.875, 0, -166.5, 124.875, -124.875, 166.5, 0, 124.875, 124.875, 0, 166.5, -124.875, 124.875, -166.5, 0)
+1:1/0/metadata/_better_terrain = {
+&"type": 0
+}
+2:1/next_alternative_id = 9
+2:1/0 = 0
+2:1/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_cfs4t")
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-166.5, -166.5, 166.5, -166.5, 166.5, 166.5, -166.5, 166.5)
+2:1/0/metadata/_better_terrain = {
+0: [0],
+4: [0],
+8: [0],
+12: [0],
+&"type": 0
+}
+2:1/1 = 1
+2:1/1/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_cj6ew")
+2:1/1/physics_layer_0/polygon_0/points = PackedVector2Array(-166.5, -166.5, 166.5, -166.5, 166.5, 166.5, -166.5, 166.5)
+2:1/1/metadata/_better_terrain = {
+0: [0],
+8: [0],
+&"symmetry": 7,
+&"type": 0
+}
+2:1/2 = 2
+2:1/2/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_xl2pq")
+2:1/2/physics_layer_0/polygon_0/points = PackedVector2Array(-166.5, -166.5, 166.5, -166.5, 166.5, 166.5, -166.5, 166.5)
+2:1/2/metadata/_better_terrain = {
+0: [0],
+8: [0],
+12: [0],
+&"symmetry": 7,
+&"type": 0
+}
+2:0/next_alternative_id = 4
+2:0/0 = 0
+2:0/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_y5vkx")
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-124.875, -124.875, 0, -166.5, 166.5, -166.5, 166.5, 166.5, -166.5, 166.5, -166.5, 0)
+2:0/0/metadata/_better_terrain = {
+0: [0],
+4: [0],
+&"symmetry": 7,
+&"type": 0
+}
+1:0/next_alternative_id = 4
+1:0/0 = 0
+1:0/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_f6o6a")
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-124.875, -124.875, 0, -166.5, 124.875, -124.875, 166.5, 0, 166.5, 166.5, -166.5, 166.5, -166.5, 0)
+1:0/0/metadata/_better_terrain = {
+4: [0],
+&"symmetry": 7,
+&"type": 0
+}
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4yjxp"]
+texture = ExtResource("2_3t3rc")
+texture_region_size = Vector2i(333, 333)
+0:0/next_alternative_id = 4
+0:0/0 = 0
+0:0/0/metadata/_better_terrain = {
+8: [0],
+11: [0],
+12: [0],
+&"symmetry": 7,
+&"type": -1
+}
+1:0/next_alternative_id = 4
+1:0/0 = 0
+1:0/0/metadata/_better_terrain = {
+0: [0],
+8: [0],
+11: [0],
+12: [0],
+15: [0],
+&"symmetry": 7,
+&"type": -1
+}
+2:0/next_alternative_id = 2
+2:0/0 = 0
+0:1/next_alternative_id = 4
+0:1/0 = 0
+0:1/0/metadata/_better_terrain = {
+0: [0],
+3: [0],
+4: [0],
+7: [0],
+8: [0],
+12: [0],
+15: [0],
+&"type": -1
+}
+1:1/0 = 0
+1:1/0/metadata/_better_terrain = {
+0: [0],
+3: [0],
+4: [0],
+7: [0],
+8: [0],
+11: [0],
+12: [0],
+15: [0],
+&"symmetry": 7,
+&"type": -1
+}
+
+[resource]
+tile_size = Vector2i(333, 333)
+occlusion_layer_0/light_mask = 1
+occlusion_layer_0/sdf_collision = true
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_d32vn")
+sources/2 = SubResource("TileSetAtlasSource_4yjxp")
+tile_proxies/coords_level = [[0, Vector2i(0, 0)], [4, Vector2i(0, 0)], [1, Vector2i(0, 0)], [4, Vector2i(1, 0)], [2, Vector2i(0, 0)], [4, Vector2i(0, 1)], [3, Vector2i(0, 0)], [4, Vector2i(1, 1)], [9, Vector2i(0, 0)], [13, Vector2i(0, 0)], [10, Vector2i(0, 0)], [13, Vector2i(1, 0)], [11, Vector2i(0, 0)], [13, Vector2i(0, 1)], [12, Vector2i(0, 0)], [13, Vector2i(1, 1)]]
+metadata/_better_terrain = {
+&"decoration": ["Decoration", Color(0.4117647, 0.4117647, 0.4117647, 1), 3, [], {
+&"path": "res://addons/better-terrain/icons/Decoration.svg"
+}],
+&"terrains": [["New terrain", Color(0.13362752, 0.9137255, 0.058823515, 1), 0, [], {
+&"path": ""
+}]],
+&"version": "0.2"
+}

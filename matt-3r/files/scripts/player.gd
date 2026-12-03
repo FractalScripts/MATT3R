@@ -1,19 +1,27 @@
 extends CharacterBody2D
 
-# Constants and Other stuff (PascalCase)
-@export var Dasher: Node2D
-@export var DashBar: TextureProgressBar
-@export var Particles: GPUParticles2D
+#region Variables
+# References (PascalCase)
+@onready var Dasher := $Dasher
+@onready var HealthBar := $Bars/HealthBar/Scaler/ProgressBar
+@onready var DashBar := $Bars/DashBar/ProgressBar
+@onready var DashCooldown := $Bars/DashBar/Cooldown
+@onready var Particles := $Particles
 
-
-# Adjustables (ALL_CAPS)
+# Exports and Adjustables (ALL_CAPS)
 @export var SHOW_PARTICLES := true
 
-@export var SPEEDCAP = 100000
+@export var SPEEDCAP := 100000
 @export var MAXSPEED := 2500
 @export var FRICTION := 15
 
 @export var SENSITIVITY := 50
+
+@export var HEALTH := 20
+@export var MAX_HEALTH := 20
+@export var DAMAGE := 1
+@export var EXTRA_DAMAGE := 5
+@export var HEALTHBAR_TWEEN_SPEED := 0.1 # (Seconds)
 
 @export var DASH_COOLDOWN := 1.5 # (Seconds)
 @export var DASH_SPEED := 15000
@@ -22,104 +30,89 @@ extends CharacterBody2D
 @export var DASH_VISUAL_PULL_MIN := 50
 
 # System Vars (camelCase)
-var showParticlesPrev := SHOW_PARTICLES
+class class_movement:
+	var mouse := true
+	var vector: Vector2 = Vector2.ZERO
+var movement :=class_movement.new()
 
-var mouseMove := true
-var movementVector: Vector2 = Vector2.ZERO
-var lastMovementVector: Vector2 = Vector2.ZERO
+class class_dash:
+	var active := false
+	var try := false
+	var vector: Vector2 = Vector2.ZERO
+var dash := class_dash.new()
+#endregion
 
-var inDash := false
-var tryDash := false
-var dashCooldownCounter: float = 0
-var dashVector: Vector2 = Vector2.ZERO
 
-func mouseCapture(value = true) -> void: # Mouse Capturing Management
-	if value:
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	else:
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+#region Functions
+func updateHealth() -> void: # Shortcut to emit health signal with data
+	Signals.health_broadcast.emit(HEALTH, MAX_HEALTH, HEALTHBAR_TWEEN_SPEED)
+#endregion
 
-func isMouseCaptured() -> bool: # Shortcut for checking if the mouse is captured
-	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		return true
-	else:
-		return false
 
-func escScreen() -> void:
-	mouseCapture(false)
-	# call pause menu
+#region Signal Events
+func on_harmed(area: Node2D) -> void: # Harmed
+	if area.get_collision_layer_value(9): # Regular Harm
+		HEALTH -= DAMAGE
+	elif area.get_collision_layer_value(11): # Extra Harm
+		HEALTH -= EXTRA_DAMAGE
+	Signals.on_harm.emit()
+	updateHealth()
+#endregion
 
-func _notification(what: int) -> void: # Window Unfocus Management
-	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
-		escScreen()
 
+#region System Events
 func _input(event) -> void: # Inputs
-	if (event.is_action_pressed("ActionA") or event.is_action_pressed("ActionB")) and not isMouseCaptured():
-		mouseCapture()
-	
-	var inputMotion := event as InputEventMouseMotion
-	if inputMotion and isMouseCaptured(): # Captured mouse movement grabber
-		# inputMotion.relative outputs amount mouse moved since last frame | .limit_length limits a Vector2 in a circular fashion
-		if mouseMove:
-			movementVector += inputMotion.relative * SENSITIVITY
-			lastMovementVector = movementVector
-		elif inDash:
-			dashVector += inputMotion.relative * SENSITIVITY
-			dashVector = dashVector.limit_length(DASH_PULL_MAX)
-			Dasher.position = DASH_VISUAL_PULL_MIN*dashVector.normalized() + (dashVector/DASH_PULL_MAX) * (DASH_VISUAL_PULL_MAX-DASH_VISUAL_PULL_MIN) # Visual puller
-	
-	if event.is_action_pressed("Back"):
-		escScreen()
+	var inputMotion := event as InputEventMouseMotion # Captured mouse movement grabber
+	if inputMotion:
+		# inputMotion.relative outputs amount mouse moved since last frame
+		if movement.mouse:
+			movement.vector += inputMotion.relative * SENSITIVITY # Add mouse movement to movement vector
+		elif dash.active:
+			dash.vector += inputMotion.relative * SENSITIVITY # Add mouse movement to dash vector
+			dash.vector = dash.vector.limit_length(DASH_PULL_MAX) # Limit dash vector
+			Dasher.position = DASH_VISUAL_PULL_MIN*dash.vector.normalized() + (dash.vector/DASH_PULL_MAX) * (DASH_VISUAL_PULL_MAX-DASH_VISUAL_PULL_MIN) # Visual puller
 	
 	if event.is_action_pressed("ActionB"): # Dash
-		tryDash = true
-	elif event.is_action_released("ActionB"):
-		mouseMove = true
-		inDash = false
-		tryDash = false
-		Dasher.visible = false
-		if dashCooldownCounter == 0 and dashVector != Vector2.ZERO:
-			dashCooldownCounter = (dashVector.length()/DASH_PULL_MAX) * DASH_COOLDOWN # Set cooldown based on pull percentage
-			velocity += (dashVector/DASH_PULL_MAX) * DASH_SPEED # Add velocity
+		dash.try = true # Attempting to dash
+	
+	elif event.is_action_released("ActionB"): # Resease dash
+		movement.mouse = true # Back to movement
+		dash.active = false # Deactivate dash
+		dash.try = false # No longer attempting
+		Dasher.visible = false # Hide dasher
+		if DashCooldown.time_left == 0 and dash.vector != Vector2.ZERO: # If was dashing in a direction:
+			DashCooldown.start((dash.vector.length()/DASH_PULL_MAX) * DASH_COOLDOWN) # Set cooldown based on pull percentage
+			velocity += (dash.vector/DASH_PULL_MAX) * DASH_SPEED # Add velocity
 		# Resets
 		Dasher.position = Vector2.ZERO
-		dashVector = Vector2.ZERO
+		dash.vector = Vector2.ZERO
+#endregion
 
-func _ready() -> void: # On load
-	mouseCapture()
+#region Processes
+func _ready() -> void:
+	updateHealth()
 
 func _process(delta: float) -> void: # Every frame (Fast as possible)
-
 	# Dashing progress bar
 	var dashCooldownTween := create_tween()
-	dashCooldownTween.tween_property(DashBar, "value", ((dashCooldownCounter/DASH_COOLDOWN)*100), delta)
-
-	# Dynamic Settings
-	if SHOW_PARTICLES != showParticlesPrev: # Show Particles
-		Particles.emitting = SHOW_PARTICLES
-		showParticlesPrev = SHOW_PARTICLES
+	dashCooldownTween.tween_property(DashBar, "value", (DashCooldown.time_left/DASH_COOLDOWN)*100, delta)
 
 func _physics_process(delta: float) -> void: # Every physics frame
-
-	# Dashing code (Seperated for repeatability)
-	if tryDash and dashCooldownCounter == 0:
-		mouseMove = false
-		inDash = true
-		Dasher.visible = true
+	# Dashing code (Seperated for continuous attempting to dash)
+	if dash.try and DashCooldown.time_left == 0: # If attempting to dash and not in cooldown:
+		movement.mouse = false # Stop movement
+		dash.active = true # Activate dash
+		Dasher.visible = true # Show dasher
 
 	# Movement code
-	if velocity.length() < MAXSPEED:
-		velocity += movementVector # Add mouse movement
-		velocity = velocity.limit_length(MAXSPEED)
+	if velocity.length() < MAXSPEED: # If within limit
+		velocity += movement.vector # Add mouse movement
+		velocity = velocity.limit_length(MAXSPEED) # Limit velocity
 	velocity = velocity.limit_length(SPEEDCAP) # Hard limit
 	
 	move_and_slide()
 	
 	velocity *= exp(-FRICTION * delta) # Friction
 
-	movementVector = Vector2.ZERO # Reset movement after application to velocity
-
-	if dashCooldownCounter <= 0: # Countdown Cooldown
-		dashCooldownCounter = 0
-	else:
-		dashCooldownCounter -= delta
+	movement.vector = Vector2.ZERO # Reset movement after application to velocity
+#endregion

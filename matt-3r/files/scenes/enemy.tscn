@@ -1,0 +1,137 @@
+[gd_scene format=3 uid="uid://bigiov6olgjej"]
+
+[ext_resource type="Script" uid="uid://dp8pr3gq70ykq" path="res://files/scenes/enemy.gd" id="1_y0fpc"]
+[ext_resource type="Shader" uid="uid://cqxjmo4ggi5uj" path="res://files/shaders/wobble_delayable.gdshader" id="3_mqurq"]
+[ext_resource type="Texture2D" uid="uid://b0e4yedfgvk65" path="res://assets/player/shadow.svg" id="4_wjt61"]
+[ext_resource type="Texture2D" uid="uid://7txr16ruluqn" path="res://assets/player/body.svg" id="5_ttuld"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wjf0g"]
+radius = 60.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_n8b80"]
+radius = 923.88855
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y0fpc"]
+radius = 527.3794
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8l23u"]
+radius = 183.0683
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_egrjb"]
+shader = ExtResource("3_mqurq")
+shader_parameter/amplitude = 0.70000003325
+shader_parameter/speed = 0.2000000095
+shader_parameter/delay = 8.00000038
+
+[sub_resource type="Curve" id="Curve_6d4yu"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.40468228, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.061403513), -4.5899158, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_8r2r8"]
+curve = SubResource("Curve_6d4yu")
+
+[sub_resource type="Gradient" id="Gradient_egrjb"]
+offsets = PackedFloat32Array(0.5875706, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_4lnym"]
+gradient = SubResource("Gradient_egrjb")
+
+[sub_resource type="Curve" id="Curve_egrjb"]
+_data = [Vector2(0, 0.37078655), 0.0, 21.098318, 0, 0, Vector2(0.2955665, 0.9662922), -1.2544942, -1.2544942, 0, 0, Vector2(0.74876845, 0.75280905), 0.0, 0.0, 0, 0, Vector2(1, 0), -3.4213467, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_egrjb"]
+curve = SubResource("Curve_egrjb")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_wjf0g"]
+lifetime_randomness = 0.59
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 85.0
+spread = 28.929
+orbit_velocity_min = -0.1289999
+orbit_velocity_max = 0.1290001
+radial_velocity_min = -129.03001
+radial_velocity_max = 129.02997
+gravity = Vector3(0, 0, 0)
+scale_min = 0.01
+scale_max = 0.04
+scale_curve = SubResource("CurveTexture_egrjb")
+color_ramp = SubResource("GradientTexture1D_4lnym")
+alpha_curve = SubResource("CurveTexture_8r2r8")
+hue_variation_min = -2.2351742e-08
+hue_variation_max = -2.2351742e-08
+turbulence_enabled = true
+turbulence_noise_strength = 2.7
+turbulence_noise_speed_random = 0.64
+collision_mode = 1
+collision_friction = 0.15
+collision_bounce = 0.39
+collision_use_scale = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oq81d"]
+shader = ExtResource("3_mqurq")
+shader_parameter/amplitude = 0.70000003325
+shader_parameter/speed = 0.2000000095
+shader_parameter/delay = 0.0
+
+[node name="Enemy" type="CharacterBody2D" unique_id=161363622]
+light_mask = 512
+collision_layer = 32769
+motion_mode = 1
+script = ExtResource("1_y0fpc")
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=697316875]
+shape = SubResource("CircleShape2D_wjf0g")
+
+[node name="HarmBox" type="Area2D" parent="." unique_id=855014422]
+collision_layer = 8192
+collision_mask = 512
+
+[node name="Collision" type="CollisionShape2D" parent="HarmBox" unique_id=1456998229]
+shape = SubResource("CircleShape2D_wjf0g")
+
+[node name="TargetRadius" type="Area2D" parent="." unique_id=91074248]
+collision_mask = 2048
+
+[node name="Collision" type="CollisionShape2D" parent="TargetRadius" unique_id=123653819]
+shape = SubResource("CircleShape2D_n8b80")
+
+[node name="ComfortableRadius" type="Area2D" parent="." unique_id=1576982148]
+collision_mask = 2048
+
+[node name="Collision" type="CollisionShape2D" parent="ComfortableRadius" unique_id=1352205896]
+shape = SubResource("CircleShape2D_y0fpc")
+
+[node name="BackAwayRadius" type="Area2D" parent="." unique_id=1019146805]
+collision_mask = 2048
+
+[node name="Collision" type="CollisionShape2D" parent="BackAwayRadius" unique_id=213776273]
+shape = SubResource("CircleShape2D_8l23u")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=202888022]
+material = SubResource("ShaderMaterial_egrjb")
+position = Vector2(-6, 5.999999)
+scale = Vector2(0.11999999, 0.119999915)
+texture = ExtResource("4_wjt61")
+
+[node name="Particles" type="GPUParticles2D" parent="." unique_id=46072324]
+position = Vector2(0, 4.7683716e-07)
+scale = Vector2(1, 0.99999994)
+amount = 30
+texture = ExtResource("5_ttuld")
+lifetime = 3.0
+speed_scale = 2.0
+explosiveness = 0.07
+randomness = 0.62
+collision_base_size = 0.2
+process_material = SubResource("ParticleProcessMaterial_wjf0g")
+
+[node name="Body" type="Sprite2D" parent="." unique_id=1239700364]
+z_index = 1
+material = SubResource("ShaderMaterial_oq81d")
+scale = Vector2(0.12, 0.11999996)
+texture = ExtResource("5_ttuld")
+
+[connection signal="area_entered" from="HarmBox" to="." method="_on_harmed"]
