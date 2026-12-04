@@ -18,6 +18,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	# Link level to shaking
+		# Note: Health bar does not have tweening due to the harm expantion hiding the transition
 	if shader:
 		shader.set_shader_parameter("speed", SHAKE_SPEED_LOWER+(1-float($ProgressBar.value)/float($ProgressBar.max_value))*(SHAKE_SPEED_UPPER-SHAKE_SPEED_LOWER))
 

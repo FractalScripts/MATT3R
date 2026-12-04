@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dstph5q14cnad" path="res://files/scenes/player.tscn" id="1_hnge1"]
 [ext_resource type="PackedScene" uid="uid://bmu227pt5al8y" path="res://files/scenes/level_loader.tscn" id="2_hnge1"]
 [ext_resource type="PackedScene" uid="uid://w4ml5txuxxbs" path="res://files/scenes/screen.tscn" id="3_mucxm"]
+[ext_resource type="PackedScene" uid="uid://bigiov6olgjej" path="res://files/scenes/enemy.tscn" id="4_ttkqq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wjf0g"]
 size = Vector2(295, 68)
@@ -12,6 +13,7 @@ metadata/_edit_vertical_guides_ = [-60.0, 60.0, -120.0]
 metadata/_edit_horizontal_guides_ = [-60.0, 60.0, -120.0]
 
 [node name="Player" parent="." unique_id=161363622 instance=ExtResource("1_hnge1")]
+LOOSE_MATTER = false
 
 [node name="LevelLoader" parent="." unique_id=1063800559 instance=ExtResource("2_hnge1")]
 z_index = 2
@@ -26,3 +28,6 @@ collision_layer = 256
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1670471110]
 position = Vector2(-4, -586)
 shape = SubResource("RectangleShape2D_wjf0g")
+
+[node name="Enemy" parent="." unique_id=1413281335 instance=ExtResource("4_ttkqq")]
+position = Vector2(-338, -394)

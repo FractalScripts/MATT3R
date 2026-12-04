@@ -13,6 +13,7 @@ func _process(_delta: float) -> void:
 	pass
 
 func on_harm() -> void:
+	# Pulse when on damage
 	var tween := create_tween()
 	tween.tween_property(self, "modulate:a", 1.0, APPEAR_SPEED) # Modulation alpha animation
 	tween.tween_property(self, "modulate:a", 0.0, DISAPPEAR_SPEED)

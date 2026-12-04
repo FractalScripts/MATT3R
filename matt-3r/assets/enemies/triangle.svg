@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
 <svg width="100%" height="100%" viewBox="0 0 1000 1000" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:affinity="https://www.affinity.studio/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
-    <circle cx="500" cy="500" r="500" style="fill:rgb(45,19,19);"/>
+    <path d="M110.289,675C101.357,690.47 101.357,709.53 110.289,725C119.22,740.47 135.727,750 153.59,750L846.41,750C864.273,750 880.78,740.47 889.711,725C898.643,709.53 898.643,690.47 889.711,675C806.746,531.3 626.267,218.7 543.301,75C534.37,59.53 517.863,50 500,50C482.137,50 465.63,59.53 456.699,75C373.733,218.7 193.254,531.3 110.289,675Z" style="fill:rgb(191,107,255);"/>
 </svg>

@@ -2,14 +2,14 @@ extends CharacterBody2D
 
 #region Variables
 # References (PascalCase)
-@onready var Dasher := $Dasher
-@onready var HealthBar := $Bars/HealthBar/Scaler/ProgressBar
+@onready var Dasher := $SpriteStyle/Dasher
 @onready var DashBar := $Bars/DashBar/ProgressBar
 @onready var DashCooldown := $Bars/DashBar/Cooldown
 @onready var Particles := $Particles
 
 # Exports and Adjustables (ALL_CAPS)
 @export var SHOW_PARTICLES := true
+@export var LOOSE_MATTER := true
 
 @export var SPEEDCAP := 100000
 @export var MAXSPEED := 2500
@@ -21,7 +21,10 @@ extends CharacterBody2D
 @export var MAX_HEALTH := 20
 @export var DAMAGE := 1
 @export var EXTRA_DAMAGE := 5
-@export var HEALTHBAR_TWEEN_SPEED := 0.1 # (Seconds)
+
+@export var MATTER: float = 20
+@export var MAX_MATTER := 20
+@export var MATTER_LOSS_SPEED := 1 # (Per Second)
 
 @export var DASH_COOLDOWN := 1.5 # (Seconds)
 @export var DASH_SPEED := 15000
@@ -45,7 +48,10 @@ var dash := class_dash.new()
 
 #region Functions
 func updateHealth() -> void: # Shortcut to emit health signal with data
-	Signals.health_broadcast.emit(HEALTH, MAX_HEALTH, HEALTHBAR_TWEEN_SPEED)
+	Signals.health_broadcast.emit(HEALTH, MAX_HEALTH)
+
+func updateMatter() -> void: # Shortcut to emit matter signal with data
+	Signals.matter_broadcast.emit(MATTER, MAX_MATTER)
 #endregion
 
 
@@ -98,13 +104,29 @@ func _process(delta: float) -> void: # Every frame (Fast as possible)
 	dashCooldownTween.tween_property(DashBar, "value", (DashCooldown.time_left/DASH_COOLDOWN)*100, delta)
 
 func _physics_process(delta: float) -> void: # Every physics frame
-	# Dashing code (Seperated for continuous attempting to dash)
+	#region Dashing code (Seperated for continuous attempting to dash)
 	if dash.try and DashCooldown.time_left == 0: # If attempting to dash and not in cooldown:
 		movement.mouse = false # Stop movement
 		dash.active = true # Activate dash
 		Dasher.visible = true # Show dasher
+	#endregion
 
-	# Movement code
+	#region Loose matter
+	if LOOSE_MATTER:
+		MATTER -= MATTER_LOSS_SPEED*delta
+		updateMatter()
+	#endregion
+
+	#region Death check
+	if HEALTH <= 0 and MATTER <= 0:
+		Signals.death.emit("HM")
+	elif HEALTH <= 0:
+		Signals.death.emit("H")
+	elif MATTER <= 0:
+		Signals.death.emit("M")
+	#endregion
+
+	#region Movement
 	if velocity.length() < MAXSPEED: # If within limit
 		velocity += movement.vector # Add mouse movement
 		velocity = velocity.limit_length(MAXSPEED) # Limit velocity
@@ -115,4 +137,9 @@ func _physics_process(delta: float) -> void: # Every physics frame
 	velocity *= exp(-FRICTION * delta) # Friction
 
 	movement.vector = Vector2.ZERO # Reset movement after application to velocity
+	#endregion
+
+	#region Broadcast position
+	Signals.player_position_broadcast.emit(global_position)
+	#endregion
 #endregion

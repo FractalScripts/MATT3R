@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b0e4yedfgvk65"
-path="res://.godot/imported/shadow.svg-7cb1dbef647da58ab193aeb28d340a22.ctex"
+uid="uid://bboni3yi75on3"
+path="res://.godot/imported/triangle.svg-a57dbae0c88e143d20213a4a35bddf03.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/player/shadow.svg"
-dest_files=["res://.godot/imported/shadow.svg-7cb1dbef647da58ab193aeb28d340a22.ctex"]
+source_file="res://assets/enemies/triangle.svg"
+dest_files=["res://.godot/imported/triangle.svg-a57dbae0c88e143d20213a4a35bddf03.ctex"]
 
 [params]
 

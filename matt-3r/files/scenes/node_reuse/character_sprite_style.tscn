@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://bnsvyseulotyj"]
+
+[ext_resource type="PackedScene" uid="uid://bnoo6m6cpd3hx" path="res://files/scenes/node_reuse/shadow_sprite.tscn" id="1_clyt2"]
+[ext_resource type="Texture2D" uid="uid://7txr16ruluqn" path="res://assets/player/body.svg" id="2_nb6x6"]
+[ext_resource type="PackedScene" uid="uid://br31iqwyjeo1c" path="res://files/scenes/node_reuse/body_sprite.tscn" id="3_r0k61"]
+
+[sub_resource type="Curve" id="Curve_6d4yu"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.40468228, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.061403513), -4.5899158, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_8r2r8"]
+curve = SubResource("Curve_6d4yu")
+
+[sub_resource type="Gradient" id="Gradient_egrjb"]
+offsets = PackedFloat32Array(0.5875706, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_4lnym"]
+gradient = SubResource("Gradient_egrjb")
+
+[sub_resource type="Curve" id="Curve_egrjb"]
+_data = [Vector2(0, 0.37078655), 0.0, 21.098318, 0, 0, Vector2(0.2955665, 0.9662922), -1.2544942, -1.2544942, 0, 0, Vector2(0.74876845, 0.75280905), 0.0, 0.0, 0, 0, Vector2(1, 0), -3.4213467, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_egrjb"]
+curve = SubResource("Curve_egrjb")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_wjf0g"]
+lifetime_randomness = 0.59
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 85.0
+spread = 28.929
+orbit_velocity_min = -0.1289999
+orbit_velocity_max = 0.1290001
+radial_velocity_min = -129.03001
+radial_velocity_max = 129.02997
+gravity = Vector3(0, 0, 0)
+scale_min = 0.01
+scale_max = 0.04
+scale_curve = SubResource("CurveTexture_egrjb")
+color_ramp = SubResource("GradientTexture1D_4lnym")
+alpha_curve = SubResource("CurveTexture_8r2r8")
+hue_variation_min = -2.2351742e-08
+hue_variation_max = -2.2351742e-08
+turbulence_enabled = true
+turbulence_noise_strength = 2.7
+turbulence_noise_speed_random = 0.64
+collision_mode = 1
+collision_friction = 0.15
+collision_bounce = 0.39
+collision_use_scale = true
+
+[node name="SpriteStyle" type="Node2D" unique_id=1045686061]
+
+[node name="Shadow" parent="." unique_id=2089164675 instance=ExtResource("1_clyt2")]
+position = Vector2(-6, 6)
+
+[node name="Particles" type="GPUParticles2D" parent="." unique_id=1032547270]
+process_mode = 3
+scale = Vector2(1, 0.99999994)
+amount = 30
+texture = ExtResource("2_nb6x6")
+lifetime = 3.0
+speed_scale = 2.0
+explosiveness = 0.07
+randomness = 0.62
+collision_base_size = 0.2
+process_material = SubResource("ParticleProcessMaterial_wjf0g")
+
+[node name="Body" parent="." unique_id=1093868882 instance=ExtResource("3_r0k61")]

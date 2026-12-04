@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c6d0yl1gn7wda"
-path="res://.godot/imported/bars.svg-9ad7eb09aaac8dd06e55427adea105be.ctex"
+uid="uid://b42l4eef28kuw"
+path="res://.godot/imported/bolt.svg-3d631481b999c15f65b6f1b6b3044eec.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/player/bars.svg"
-dest_files=["res://.godot/imported/bars.svg-9ad7eb09aaac8dd06e55427adea105be.ctex"]
+source_file="res://assets/enemies/bolt.svg"
+dest_files=["res://.godot/imported/bolt.svg-3d631481b999c15f65b6f1b6b3044eec.ctex"]
 
 [params]
 

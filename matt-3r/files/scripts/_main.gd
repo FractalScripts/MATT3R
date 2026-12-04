@@ -2,8 +2,10 @@ extends Node
 
 
 #region Variables
+# Statuses
 @export var inGame := true
 @export var paused := false
+@export var dead := false
 #endregion
 
 
@@ -17,19 +19,36 @@ func mouseCapture(value = true) -> void: # Mouse Capturing Management
 
 func isMouseCaptured() -> bool: # Shortcut for checking if mouse captured
 	return Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
+
+func treePause(value = true) -> void: # Shortcut for pausing the tree
+	get_tree().paused = value
+
+func updateStatuses() -> void: # Manage the effects and values of statuses
+
+	inGame = (not paused) and (not dead)
+
+	if not inGame:
+		mouseCapture(false)
+		treePause()
+	else:
+		mouseCapture()
+		treePause(false)
+	
 #endregion
 
 
 #region Signal Events
 func on_pause() -> void: # Pause screen
-	get_tree().paused = true
-	mouseCapture(false)
-	inGame = false
+	paused = true
+	updateStatuses()
 
 func off_pause() -> void: # Exit pause screen
-	get_tree().paused = false
-	mouseCapture()
-	inGame = true
+	paused = false
+	updateStatuses()
+
+func death(reason: String) -> void: # Player death
+	dead = true
+	updateStatuses()
 #endregion
 
 
@@ -56,6 +75,8 @@ func _ready() -> void:
 	#region Connect signals
 	Signals.pause_screen.connect(on_pause)
 	Signals.disable_pause_screen.connect(off_pause)
+	
+	Signals.death.connect(death)
 	#endregion
 	
 	#region Actions
