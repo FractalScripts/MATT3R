@@ -147,6 +147,7 @@ texture_region_size = Vector2i(333, 333)
 
 [resource]
 tile_size = Vector2i(333, 333)
+uv_clipping = true
 occlusion_layer_0/light_mask = 1
 occlusion_layer_0/sdf_collision = true
 physics_layer_0/collision_layer = 1

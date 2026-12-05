@@ -23,8 +23,8 @@ Main="*uid://dkdm6a17c5fik"
 
 [display]
 
-window/size/viewport_width=500
-window/size/viewport_height=500
+window/size/viewport_width=2000
+window/size/viewport_height=2000
 window/size/window_width_override=1152
 window/size/window_height_override=648
 window/stretch/mode="canvas_items"

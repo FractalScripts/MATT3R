@@ -54,10 +54,12 @@ collision_use_scale = true
 [node name="SpriteStyle" type="Node2D" unique_id=1045686061]
 
 [node name="Shadow" parent="." unique_id=2089164675 instance=ExtResource("1_clyt2")]
+z_index = 20
 position = Vector2(-6, 6)
 
 [node name="Particles" type="GPUParticles2D" parent="." unique_id=1032547270]
 process_mode = 3
+z_index = 25
 scale = Vector2(1, 0.99999994)
 amount = 30
 texture = ExtResource("2_nb6x6")
@@ -69,3 +71,4 @@ collision_base_size = 0.2
 process_material = SubResource("ParticleProcessMaterial_wjf0g")
 
 [node name="Body" parent="." unique_id=1093868882 instance=ExtResource("3_r0k61")]
+z_index = 30

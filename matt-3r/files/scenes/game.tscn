@@ -12,11 +12,14 @@ size = Vector2(295, 68)
 metadata/_edit_vertical_guides_ = [-60.0, 60.0, -120.0]
 metadata/_edit_horizontal_guides_ = [-60.0, 60.0, -120.0]
 
+[node name="Enemy" parent="." unique_id=1413281335 instance=ExtResource("4_ttkqq")]
+position = Vector2(-338, -394)
+
 [node name="Player" parent="." unique_id=161363622 instance=ExtResource("1_hnge1")]
 LOOSE_MATTER = false
 
 [node name="LevelLoader" parent="." unique_id=1063800559 instance=ExtResource("2_hnge1")]
-z_index = 2
+z_index = 7
 scale = Vector2(0.395, 0.395)
 
 [node name="Screen" parent="." unique_id=2003498407 instance=ExtResource("3_mucxm")]
@@ -28,6 +31,3 @@ collision_layer = 256
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1670471110]
 position = Vector2(-4, -586)
 shape = SubResource("RectangleShape2D_wjf0g")
-
-[node name="Enemy" parent="." unique_id=1413281335 instance=ExtResource("4_ttkqq")]
-position = Vector2(-338, -394)

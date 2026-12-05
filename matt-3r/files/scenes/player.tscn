@@ -89,7 +89,7 @@ script = ExtResource("3_4pnlb")
 
 [node name="Camera" type="Camera2D" parent="CameraTransform" unique_id=1422410229]
 process_mode = 3
-zoom = Vector2(0.3, 0.3)
+zoom = Vector2(1.2, 1.2)
 limit_enabled = false
 position_smoothing_enabled = true
 drag_horizontal_enabled = true
@@ -111,22 +111,26 @@ shape = SubResource("CircleShape2D_wjf0g")
 
 [node name="SpriteStyle" parent="." unique_id=1045686061 instance=ExtResource("3_8x8b2")]
 
+[node name="Shadow" parent="SpriteStyle" index="0" unique_id=2089164675]
+z_index = 21
+
 [node name="Particles" parent="SpriteStyle" index="1" unique_id=1032547270]
-z_index = 1
 material = SubResource("CanvasItemMaterial_3e1ia")
 
 [node name="Body" parent="SpriteStyle" index="2" unique_id=1093868882]
-z_index = 1
+z_index = 32
 
 [node name="Dasher" type="Node2D" parent="SpriteStyle" unique_id=1340430564]
 visible = false
 
-[node name="Shadow" parent="SpriteStyle/Dasher" unique_id=2089164675 instance=ExtResource("4_g7d48")]
+[node name="Shadow" parent="SpriteStyle/Dasher" unique_id=1762406486 instance=ExtResource("4_g7d48")]
+z_index = 22
 material = SubResource("ShaderMaterial_7pmgw")
 position = Vector2(-6, 6)
 scale = Vector2(0.062, 0.062)
 
 [node name="Body" parent="SpriteStyle/Dasher" unique_id=1622104123 instance=ExtResource("6_n5tu4")]
+z_index = 31
 material = SubResource("ShaderMaterial_4ro3d")
 scale = Vector2(0.062, 0.062)
 

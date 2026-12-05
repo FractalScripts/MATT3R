@@ -5,7 +5,7 @@ extends CharacterBody2D
 @onready var Dasher := $SpriteStyle/Dasher
 @onready var DashBar := $Bars/DashBar/ProgressBar
 @onready var DashCooldown := $Bars/DashBar/Cooldown
-@onready var Particles := $Particles
+@onready var Particles := $SpriteStyle/Particles
 
 # Exports and Adjustables (ALL_CAPS)
 @export var SHOW_PARTICLES := true
